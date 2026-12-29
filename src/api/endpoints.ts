@@ -7,8 +7,12 @@ export const endpoints = {
       aiHabitNotes: "/ai/notes",
       aiHabitNote: (id: number) => `/ai/notes/${id}`,
       basketballActivities: "/basketball/activities",
+      basketballActivity: (id: number) => `/basketball/activities/${id}`,
       modelingActivities: "/modeling/activities",
+      modelingActivity: (id: number) => `/modeling/activities/${id}`,
       books: "/reading/books",
       bookNotes: (bookId: number) => `/reading/books/${bookId}/notes`,
+      bookNote: (bookId: number, id: number) => `/reading/books/${bookId}/notes/${id}`,
       spiritualNotes: "/spiritual/notes",
+      spiritualNote: (id: number) => `/spiritual/notes/${id}`,
 };

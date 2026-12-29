@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { endpoints } from "../api/endpoints";
-import { post, request } from "../api/request";
-import type { Activity } from "../components/Activities/types";
+import { post, put, request } from "../api/request";
+import type { Activity, SavedActivity } from "../components/Activities/types";
 
 const basketballActivitiesKey = ["basketball-activities"];
 
@@ -17,7 +17,17 @@ export const useAddBasketballActivity = () => {
       const queryClient = useQueryClient();
 
       return useMutation({
-            mutationFn: ({ type, drill, date }: Activity) => post<Activity>(endpoints.basketballActivities, { type, drill, date }),
+            mutationFn: ({ type, drill, date, impact }: Activity) => post<Activity>(endpoints.basketballActivities, { type, drill, date, impact }),
+            onSuccess: () => queryClient.invalidateQueries({ queryKey: basketballActivitiesKey }),
+      });
+};
+
+/** Updates a basketball activity in the database, then reloads the list. */
+export const useUpdateBasketballActivity = () => {
+      const queryClient = useQueryClient();
+
+      return useMutation({
+            mutationFn: ({ id, type, drill, date, impact }: SavedActivity) => put<Activity>(endpoints.basketballActivity(id), { type, drill, date, impact }),
             onSuccess: () => queryClient.invalidateQueries({ queryKey: basketballActivitiesKey }),
       });
 };

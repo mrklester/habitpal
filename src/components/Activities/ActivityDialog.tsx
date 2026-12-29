@@ -1,23 +1,26 @@
 import { Button, CloseButton, Dialog, Field, Input, NativeSelect, Portal, Stack, Text } from "@chakra-ui/react";
-import { useState, type SubmitEvent } from "react";
-import { LuPlus } from "react-icons/lu";
+import { useState, type ReactElement, type SubmitEvent } from "react";
+import ImpactField from "../Impact/ImpactField";
 import type { ActivitiesSource, Activity } from "./types";
 
-interface AddActivityProps {
+interface ActivityFormProps {
+      /** The activity to edit. Leave out to add a new one. */
+      activity?: Activity;
       types: string[];
       field?: ActivitiesSource["activityField"];
       /** Saves the activity. The form stays open with an error when this fails. */
-      onAdd: (activity: Activity) => Promise<void>;
+      onSave: (activity: Activity) => Promise<void>;
 }
 
 /** Today in the user's time zone, as YYYY-MM-DD. */
 const getToday = () => new Date().toLocaleDateString("en-CA");
 
-const ActivityForm = ({ types, field = { label: "What I did", placeholder: "" }, onAdd }: AddActivityProps) => {
+const ActivityForm = ({ activity, types, field = { label: "What I did", placeholder: "" }, onSave }: ActivityFormProps) => {
       const [today] = useState(getToday);
-      const [type, setType] = useState("");
-      const [drill, setDrill] = useState("");
-      const [date, setDate] = useState(today);
+      const [type, setType] = useState(activity?.type ?? "");
+      const [drill, setDrill] = useState(activity?.drill ?? "");
+      const [date, setDate] = useState(activity?.date ?? today);
+      const [impact, setImpact] = useState(activity?.impact ?? 0);
       const [submitted, setSubmitted] = useState(false);
       const [saving, setSaving] = useState(false);
       const [saveFailed, setSaveFailed] = useState(false);
@@ -32,7 +35,7 @@ const ActivityForm = ({ types, field = { label: "What I did", placeholder: "" },
             setSaving(true);
             setSaveFailed(false);
             try {
-                  await onAdd({ type, drill: drill.trim(), date });
+                  await onSave({ type, drill: drill.trim(), date, impact });
             } catch {
                   setSaveFailed(true);
             } finally {
@@ -74,6 +77,7 @@ const ActivityForm = ({ types, field = { label: "What I did", placeholder: "" },
                                     <Input type="date" fontSize="md" max={today} value={date} onChange={(event) => setDate(event.target.value)} />
                                     <Field.ErrorText>Choose today or an earlier date.</Field.ErrorText>
                               </Field.Root>
+                              <ImpactField value={impact} onChange={setImpact} />
                               {saveFailed && (
                                     <Text role="alert" textStyle="sm" color="fg.error">
                                           We couldn't save your activity. Please try again.
@@ -93,29 +97,33 @@ const ActivityForm = ({ types, field = { label: "What I did", placeholder: "" },
       );
 };
 
-const AddActivityDialog = ({ types, field, onAdd, colorPalette }: AddActivityProps & { colorPalette: string }) => {
+interface ActivityDialogProps extends ActivityFormProps {
+      heading: string;
+      /** The button that opens the dialog. */
+      trigger: ReactElement;
+      colorPalette: string;
+}
+
+/** A dialog with a form to add or edit an activity. */
+const ActivityDialog = ({ heading, trigger, colorPalette, onSave, ...formProps }: ActivityDialogProps) => {
       const [open, setOpen] = useState(false);
 
-      const handleAdd = async (activity: Activity) => {
-            await onAdd(activity);
+      const handleSave = async (activity: Activity) => {
+            await onSave(activity);
             setOpen(false);
       };
 
       return (
             <Dialog.Root open={open} onOpenChange={(details) => setOpen(details.open)} placement="center" lazyMount unmountOnExit>
-                  <Dialog.Trigger asChild>
-                        <Button colorPalette={colorPalette}>
-                              <LuPlus aria-hidden /> Add activity
-                        </Button>
-                  </Dialog.Trigger>
+                  <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
                   <Portal>
                         <Dialog.Backdrop />
                         <Dialog.Positioner px="4">
                               <Dialog.Content colorPalette={colorPalette} borderRadius="2xl">
                                     <Dialog.Header>
-                                          <Dialog.Title>Add an activity</Dialog.Title>
+                                          <Dialog.Title>{heading}</Dialog.Title>
                                     </Dialog.Header>
-                                    <ActivityForm types={types} field={field} onAdd={handleAdd} />
+                                    <ActivityForm {...formProps} onSave={handleSave} />
                                     <Dialog.CloseTrigger asChild>
                                           <CloseButton size="sm" colorPalette="gray" />
                                     </Dialog.CloseTrigger>
@@ -126,4 +134,4 @@ const AddActivityDialog = ({ types, field, onAdd, colorPalette }: AddActivityPro
       );
 };
 
-export default AddActivityDialog;
+export default ActivityDialog;

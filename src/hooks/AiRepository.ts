@@ -17,7 +17,7 @@ export const useAddAiNote = () => {
       const queryClient = useQueryClient();
 
       return useMutation({
-            mutationFn: ({ title, description }: HabitNote) => post<HabitNote>(endpoints.aiHabitNotes, { title, description }),
+            mutationFn: ({ title, description, impact }: HabitNote) => post<HabitNote>(endpoints.aiHabitNotes, { title, description, impact }),
             onSuccess: () => queryClient.invalidateQueries({ queryKey: aiNotesKey }),
       });
 };
@@ -27,7 +27,7 @@ export const useUpdateAiNote = () => {
       const queryClient = useQueryClient();
 
       return useMutation({
-            mutationFn: ({ id, title, description }: SavedNote) => put<HabitNote>(endpoints.aiHabitNote(id), { title, description }),
+            mutationFn: ({ id, title, description, impact }: SavedNote) => put<HabitNote>(endpoints.aiHabitNote(id), { title, description, impact }),
             onSuccess: () => queryClient.invalidateQueries({ queryKey: aiNotesKey }),
       });
 };
