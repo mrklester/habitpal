@@ -76,7 +76,7 @@ const NoteForm = ({ onAdd, categories, defaultCategory = "" }: AddNoteProps) => 
                               </Field.Root>
                               {saveFailed && (
                                     <Text role="alert" textStyle="sm" color="fg.error">
-                                          The note couldn't be saved. Please try again.
+                                          We couldn't save your note. Please try again.
                                     </Text>
                               )}
                         </Stack>
