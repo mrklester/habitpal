@@ -15,10 +15,15 @@ export const request = async <T,>(endpoint: string, init?: RequestInit): Promise
       return response.json() as Promise<T>;
 };
 
-/** Sends the body as JSON. */
-export const post = <T,>(endpoint: string, body: unknown) =>
+const sendJson = <T,>(method: string, endpoint: string, body: unknown) =>
       request<T>(endpoint, {
-            method: "POST",
+            method,
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body),
       });
+
+/** Creates something, sending the body as JSON. */
+export const post = <T,>(endpoint: string, body: unknown) => sendJson<T>("POST", endpoint, body);
+
+/** Updates something, sending the body as JSON. */
+export const put = <T,>(endpoint: string, body: unknown) => sendJson<T>("PUT", endpoint, body);

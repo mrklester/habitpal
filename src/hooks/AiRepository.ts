@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { endpoints } from "../api/endpoints";
-import { post, request } from "../api/request";
-import type { HabitNote } from "../components/Notes/types";
+import { post, put, request } from "../api/request";
+import type { HabitNote, SavedNote } from "../components/Notes/types";
 
 const aiNotesKey = ["ai-notes"];
 
@@ -18,6 +18,16 @@ export const useAddAiNote = () => {
 
       return useMutation({
             mutationFn: ({ title, description }: HabitNote) => post<HabitNote>(endpoints.aiHabitNotes, { title, description }),
+            onSuccess: () => queryClient.invalidateQueries({ queryKey: aiNotesKey }),
+      });
+};
+
+/** Updates an AI note in the database, then reloads the list. */
+export const useUpdateAiNote = () => {
+      const queryClient = useQueryClient();
+
+      return useMutation({
+            mutationFn: ({ id, title, description }: SavedNote) => put<HabitNote>(endpoints.aiHabitNote(id), { title, description }),
             onSuccess: () => queryClient.invalidateQueries({ queryKey: aiNotesKey }),
       });
 };

@@ -1,20 +1,23 @@
-import { Badge, Box, Button, Flex, Heading, Stack, Text } from "@chakra-ui/react";
+import { Badge, Box, Button, Flex, Heading, IconButton, Stack, Text } from "@chakra-ui/react";
 import { useState } from "react";
-import type { HabitNote, NotesSource } from "./types";
+import { LuPencil, LuPlus } from "react-icons/lu";
+import type { HabitNote, NotesSource, SavedNote } from "./types";
 import { isRecent } from "./savedNotes";
-import AddNoteDialog from "./AddNoteDialog";
+import NoteDialog from "./NoteDialog";
 import ListSkeleton from "../ListSkeleton";
 
 interface NotesSectionProps {
       source: NotesSource;
       notes: HabitNote[];
       onAdd: (note: HabitNote) => Promise<void>;
+      /** When set, notes saved in the database get an edit button. */
+      onEdit?: (note: SavedNote) => Promise<void>;
       loading?: boolean;
       loadFailed?: boolean;
 }
 
 /** Shows a list of notes with a form to add one. Where the notes are saved is up to the parent. */
-const NotesSection = ({ source, notes: allNotes, onAdd, loading = false, loadFailed = false }: NotesSectionProps) => {
+const NotesSection = ({ source, notes: allNotes, onAdd, onEdit, loading = false, loadFailed = false }: NotesSectionProps) => {
       // undefined means "All"
       const [category, setCategory] = useState<string>();
       const { noteCategories, noteDays } = source;
@@ -33,7 +36,18 @@ const NotesSection = ({ source, notes: allNotes, onAdd, loading = false, loadFai
                         <Heading as="h2" id="notes-heading" size="xl">
                               What I've learned
                         </Heading>
-                        <AddNoteDialog onAdd={handleAdd} colorPalette={source.colorPalette} categories={noteCategories} defaultCategory={category} />
+                        <NoteDialog
+                              heading="Add a note"
+                              trigger={
+                                    <Button colorPalette={source.colorPalette}>
+                                          <LuPlus aria-hidden /> Add note
+                                    </Button>
+                              }
+                              onSave={handleAdd}
+                              colorPalette={source.colorPalette}
+                              categories={noteCategories}
+                              defaultCategory={category}
+                        />
                   </Flex>
                   {noteDays && (
                         <Text mt="1" textStyle="sm" color="fg.muted">
@@ -62,21 +76,41 @@ const NotesSection = ({ source, notes: allNotes, onAdd, loading = false, loadFai
                         </Text>
                   )}
                   <Stack as="ul" listStyleType="none" mt="4" gap="3">
-                        {notes.map((note, index) => (
-                              <Box as="li" key={notes.length - index} p={{ base: "4", md: "5" }} bg="bg.panel" borderWidth="1px" borderRadius="2xl" overflowWrap="anywhere">
-                                    {note.category && (
-                                          <Badge mb="2" borderRadius="full" px="2.5">
-                                                {note.category}
-                                          </Badge>
-                                    )}
-                                    <Heading as="h3" size="md">
-                                          {note.title}
-                                    </Heading>
-                                    <Text mt="1" color="fg.muted" whiteSpace="pre-line">
-                                          {note.description}
-                                    </Text>
-                              </Box>
-                        ))}
+                        {notes.map((note, index) => {
+                              const { id } = note;
+
+                              return (
+                                    <Box as="li" key={id ?? `browser-${notes.length - index}`} p={{ base: "4", md: "5" }} bg="bg.panel" borderWidth="1px" borderRadius="2xl" overflowWrap="anywhere">
+                                          {note.category && (
+                                                <Badge mb="2" borderRadius="full" px="2.5">
+                                                      {note.category}
+                                                </Badge>
+                                          )}
+                                          <Flex align="flex-start" justify="space-between" gap="3">
+                                                <Heading as="h3" size="md" minW="0">
+                                                      {note.title}
+                                                </Heading>
+                                                {onEdit && id !== undefined && (
+                                                      <NoteDialog
+                                                            heading="Edit note"
+                                                            trigger={
+                                                                  <IconButton variant="ghost" size="sm" mt="-1.5" me="-2" flexShrink="0" aria-label={`Edit ${note.title}`} title="Edit note">
+                                                                        <LuPencil aria-hidden />
+                                                                  </IconButton>
+                                                            }
+                                                            note={note}
+                                                            onSave={(changes) => onEdit({ ...changes, id })}
+                                                            colorPalette={source.colorPalette}
+                                                            categories={noteCategories}
+                                                      />
+                                                )}
+                                          </Flex>
+                                          <Text mt="1" color="fg.muted" whiteSpace="pre-line">
+                                                {note.description}
+                                          </Text>
+                                    </Box>
+                              );
+                        })}
                   </Stack>
             </Box>
       );
