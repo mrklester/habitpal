@@ -10,6 +10,14 @@ export interface HabitNote {
       createdAt?: string;
 }
 
+export interface Book {
+      slug: string;
+      title: string;
+      author: string;
+      lastPage: number;
+      notes: HabitNote[];
+}
+
 export interface Habit {
       slug: string;
       title: string;
@@ -17,6 +25,7 @@ export interface Habit {
       introduction: string;
       icon: IconType;
       colorPalette: string;
+      books?: Book[];
       notes?: HabitNote[];
       /** When set, each note needs a category and the notes can be filtered by it. */
       noteCategories?: string[];
@@ -61,6 +70,36 @@ export const habits: Habit[] = [
             introduction: "Set aside a quiet moment for a good book, even just a few pages a day.",
             icon: LuBookOpen,
             colorPalette: "blue",
+            books: [
+                  {
+                        slug: "atomic-habits",
+                        title: "Atomic Habits",
+                        author: "James Clear",
+                        lastPage: 45,
+                        notes: [
+                              {
+                                    title: "Small changes add up",
+                                    description: "Getting a little better each day leads to big results over time.",
+                              },
+                              {
+                                    title: "Make it easy to start",
+                                    description: "A new habit should take less than two minutes to begin, so I actually do it.",
+                              },
+                        ],
+                  },
+                  {
+                        slug: "deep-work",
+                        title: "Deep Work",
+                        author: "Cal Newport",
+                        lastPage: 72,
+                        notes: [
+                              {
+                                    title: "Protect time to focus",
+                                    description: "Hard work needs long stretches without distractions, so I should schedule them.",
+                              },
+                        ],
+                  },
+            ],
       },
       {
             slug: "spiritual",
