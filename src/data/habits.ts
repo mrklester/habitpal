@@ -2,6 +2,11 @@ import type { IconType } from "react-icons";
 import { LuBookOpen, LuBrain, LuCamera, LuSprout } from "react-icons/lu";
 import { MdSportsBasketball } from "react-icons/md";
 
+export interface HabitNote {
+      title: string;
+      description: string;
+}
+
 export interface Habit {
       slug: string;
       title: string;
@@ -9,6 +14,7 @@ export interface Habit {
       introduction: string;
       icon: IconType;
       colorPalette: string;
+      notes?: HabitNote[];
 }
 
 export const habits: Habit[] = [
@@ -16,17 +22,25 @@ export const habits: Habit[] = [
             slug: "ai",
             title: "AI",
             description: "Explore new tools and ideas",
-            introduction:
-                  "Artificial intelligence is changing how we learn, work and create. This habit is about staying curious: trying a new tool, learning how something works, or using AI to solve a small everyday problem.",
+            introduction: "Stay curious by trying new AI tools and learning how they work.",
             icon: LuBrain,
             colorPalette: "purple",
+            notes: [
+                  {
+                        title: "Clear prompts get better answers",
+                        description: "Giving the AI a goal, some context and an example of what I want works better than asking a short, vague question.",
+                  },
+                  {
+                        title: "AI can sound sure and still be wrong",
+                        description: "AI models can make up facts that sound convincing, so I check important answers against a source I trust.",
+                  },
+            ],
       },
       {
             slug: "modeling",
             title: "Modeling",
             description: "Build confidence and presence",
-            introduction:
-                  "Modeling is about expressing yourself through posture, movement and style. This habit is about practicing your poses and your walk, taking care of yourself, and growing more confident in front of the camera.",
+            introduction: "Practice your poses and walk, and grow more confident on camera.",
             icon: LuCamera,
             colorPalette: "teal",
       },
@@ -34,8 +48,7 @@ export const habits: Habit[] = [
             slug: "reading",
             title: "Reading",
             description: "Make time for a good book",
-            introduction:
-                  "Reading opens the door to new knowledge, stories and points of view. This habit is about setting aside a quiet moment for a book you enjoy, even if it is only a few pages a day.",
+            introduction: "Set aside a quiet moment for a good book, even just a few pages a day.",
             icon: LuBookOpen,
             colorPalette: "blue",
       },
@@ -43,8 +56,7 @@ export const habits: Habit[] = [
             slug: "spiritual",
             title: "Spiritual",
             description: "Pause, reflect and grow in faith",
-            introduction:
-                  "Spiritual growth starts with making room for what matters most. This habit is about slowing down for prayer, scripture or quiet reflection, and carrying that peace into the rest of your day.",
+            introduction: "Slow down for prayer, scripture and quiet reflection.",
             icon: LuSprout,
             colorPalette: "green",
       },
@@ -52,8 +64,7 @@ export const habits: Habit[] = [
             slug: "basketball",
             title: "Basketball",
             description: "Practice, play and stay active",
-            introduction:
-                  "Basketball builds fitness, focus and teamwork while you have fun. This habit is about getting on the court regularly, whether you are working on your shot alone or playing a game with friends.",
+            introduction: "Get on the court regularly to stay fit, sharpen your skills and have fun.",
             icon: MdSportsBasketball,
             colorPalette: "orange",
       },

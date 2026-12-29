@@ -1,6 +1,7 @@
-import { Box, Button, Center, Heading, Icon, Text } from "@chakra-ui/react";
+import { Box, Button, Center, Flex, Heading, Icon, Text } from "@chakra-ui/react";
 import { LuArrowLeft } from "react-icons/lu";
 import { Link, useParams } from "react-router";
+import HabitNotes from "../components/HabitNotes";
 import { habits } from "../data/habits";
 import NotFoundPage from "./NotFoundPage";
 
@@ -18,15 +19,18 @@ const HabitDetailPage = () => {
                               <LuArrowLeft aria-hidden /> All habits
                         </Link>
                   </Button>
-                  <Center h={{ base: "44", md: "56" }} borderRadius="3xl" bg="colorPalette.muted" color="colorPalette.fg">
-                        <Icon as={habit.icon} boxSize={{ base: "20", md: "24" }} aria-hidden />
-                  </Center>
-                  <Heading as="h1" mt="8" size={{ base: "3xl", md: "4xl" }}>
-                        {habit.title}
-                  </Heading>
-                  <Text mt="4" fontSize={{ base: "md", md: "lg" }} lineHeight="tall" color="fg.muted">
+                  <Flex align="center" gap="4">
+                        <Center flexShrink="0" boxSize="14" borderRadius="xl" bg="colorPalette.subtle" color="colorPalette.fg">
+                              <Icon as={habit.icon} boxSize="7" aria-hidden />
+                        </Center>
+                        <Heading as="h1" size={{ base: "2xl", md: "3xl" }}>
+                              {habit.title}
+                        </Heading>
+                  </Flex>
+                  <Text mt="3" color="fg.muted">
                         {habit.introduction}
                   </Text>
+                  {habit.notes && <HabitNotes key={habit.slug} habit={habit} />}
             </Box>
       );
 };
