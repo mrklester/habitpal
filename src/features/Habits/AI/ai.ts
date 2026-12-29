@@ -8,6 +8,7 @@ export const ai: Habit = {
       introduction: "Stay curious by trying new AI tools and learning how they work.",
       icon: LuBrain,
       colorPalette: "purple",
+      notesApi: "ai-habit-notes",
       notes: [
             {
                   title: "Clear prompts get better answers",

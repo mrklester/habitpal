@@ -1,19 +1,42 @@
 import { Badge, Box, Button, Flex, Heading, Stack, Text } from "@chakra-ui/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { HabitNote, NotesSource } from "./types";
 import { isRecent, loadSavedNotes, saveNote } from "./savedNotes";
+import { createNote, fetchNotes } from "./notesApi";
 import AddNoteDialog from "./AddNoteDialog";
 
 const HabitNotes = ({ source }: { source: NotesSource }) => {
       const [savedNotes, setSavedNotes] = useState(() => loadSavedNotes(source.slug));
+      const [apiNotes, setApiNotes] = useState<HabitNote[]>([]);
+      const [loadFailed, setLoadFailed] = useState(false);
       // undefined means "All"
       const [category, setCategory] = useState<string>();
-      const { noteCategories, noteDays } = source;
+      const { noteCategories, noteDays, notesApi } = source;
 
-      const notes = [...savedNotes, ...(source.notes ?? [])].filter((note) => (!noteDays || isRecent(note, noteDays)) && (!category || note.category === category));
+      useEffect(() => {
+            if (!notesApi) return;
+            const controller = new AbortController();
+            fetchNotes(notesApi, controller.signal)
+                  .then((loaded) => {
+                        // Keep any note added while the list was still loading.
+                        setApiNotes((current) => [...current.filter((note) => !loaded.some(({ id }) => id === note.id)), ...loaded]);
+                        setLoadFailed(false);
+                  })
+                  .catch(() => {
+                        if (!controller.signal.aborted) setLoadFailed(true);
+                  });
+            return () => controller.abort();
+      }, [notesApi]);
 
-      const handleAdd = (note: HabitNote) => {
-            setSavedNotes(saveNote(source.slug, { ...note, createdAt: new Date().toISOString() }));
+      const notes = [...apiNotes, ...savedNotes, ...(source.notes ?? [])].filter((note) => (!noteDays || isRecent(note, noteDays)) && (!category || note.category === category));
+
+      const handleAdd = async (note: HabitNote) => {
+            if (notesApi) {
+                  const created = await createNote(notesApi, note);
+                  setApiNotes((current) => [created, ...current]);
+            } else {
+                  setSavedNotes(saveNote(source.slug, { ...note, createdAt: new Date().toISOString() }));
+            }
             // Keep the new note visible when it was saved under a different category.
             if (category) setCategory(note.category);
       };
@@ -39,6 +62,11 @@ const HabitNotes = ({ source }: { source: NotesSource }) => {
                                     </Button>
                               ))}
                         </Flex>
+                  )}
+                  {loadFailed && (
+                        <Text role="alert" mt="4" color="fg.error">
+                              Your saved notes couldn't be loaded. Check that the API is running, then refresh the page.
+                        </Text>
                   )}
                   {notes.length === 0 && (
                         <Text mt="6" color="fg.muted">
