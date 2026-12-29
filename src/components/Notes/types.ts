@@ -8,6 +8,9 @@ export interface HabitNote {
       createdAt?: string;
 }
 
+/** A note that is saved in the database, so it can be edited. */
+export type SavedNote = HabitNote & { id: number };
+
 /** Anything that can own a list of notes, such as a habit or a book. */
 export interface NotesSource {
       /** Identifies the saved notes in this browser, so changing it hides existing ones. */

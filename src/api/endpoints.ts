@@ -5,6 +5,7 @@ export const API_BASE_URL = `${import.meta.env.VITE_API_URL || "http://localhost
 export const endpoints = {
       login: "/auth/login",
       aiHabitNotes: "/ai/notes",
+      aiHabitNote: (id: number) => `/ai/notes/${id}`,
       basketballActivities: "/basketball/activities",
       modelingActivities: "/modeling/activities",
       books: "/reading/books",

@@ -1,19 +1,20 @@
 import { Button, CloseButton, Dialog, Field, Input, NativeSelect, Portal, Stack, Text, Textarea } from "@chakra-ui/react";
-import { useState, type SubmitEvent } from "react";
-import { LuPlus } from "react-icons/lu";
+import { useState, type ReactElement, type SubmitEvent } from "react";
 import type { HabitNote } from "./types";
 
-interface AddNoteProps {
+interface NoteFormProps {
+      /** The note to edit. Leave out to add a new one. */
+      note?: HabitNote;
       /** Saves the note. The form stays open with an error when this fails. */
-      onAdd: (note: HabitNote) => Promise<void>;
+      onSave: (note: HabitNote) => Promise<void>;
       categories?: string[];
       defaultCategory?: string;
 }
 
-const NoteForm = ({ onAdd, categories, defaultCategory = "" }: AddNoteProps) => {
-      const [category, setCategory] = useState(defaultCategory);
-      const [title, setTitle] = useState("");
-      const [description, setDescription] = useState("");
+const NoteForm = ({ note, onSave, categories, defaultCategory = "" }: NoteFormProps) => {
+      const [category, setCategory] = useState(note?.category ?? defaultCategory);
+      const [title, setTitle] = useState(note?.title ?? "");
+      const [description, setDescription] = useState(note?.description ?? "");
       const [submitted, setSubmitted] = useState(false);
       const [saving, setSaving] = useState(false);
       const [saveFailed, setSaveFailed] = useState(false);
@@ -30,7 +31,7 @@ const NoteForm = ({ onAdd, categories, defaultCategory = "" }: AddNoteProps) => 
             setSaving(true);
             setSaveFailed(false);
             try {
-                  await onAdd({ title: title.trim(), description: description.trim(), ...(categories && { category }) });
+                  await onSave({ title: title.trim(), description: description.trim(), ...(categories && { category }) });
             } catch {
                   setSaveFailed(true);
             } finally {
@@ -93,29 +94,33 @@ const NoteForm = ({ onAdd, categories, defaultCategory = "" }: AddNoteProps) => 
       );
 };
 
-const AddNoteDialog = ({ onAdd, colorPalette, categories, defaultCategory }: AddNoteProps & { colorPalette: string }) => {
+interface NoteDialogProps extends NoteFormProps {
+      heading: string;
+      /** The button that opens the dialog. */
+      trigger: ReactElement;
+      colorPalette: string;
+}
+
+/** A dialog with a form to add or edit a note. */
+const NoteDialog = ({ heading, trigger, colorPalette, onSave, ...formProps }: NoteDialogProps) => {
       const [open, setOpen] = useState(false);
 
-      const handleAdd = async (note: HabitNote) => {
-            await onAdd(note);
+      const handleSave = async (note: HabitNote) => {
+            await onSave(note);
             setOpen(false);
       };
 
       return (
             <Dialog.Root open={open} onOpenChange={(details) => setOpen(details.open)} placement="center" lazyMount unmountOnExit>
-                  <Dialog.Trigger asChild>
-                        <Button colorPalette={colorPalette}>
-                              <LuPlus aria-hidden /> Add note
-                        </Button>
-                  </Dialog.Trigger>
+                  <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
                   <Portal>
                         <Dialog.Backdrop />
                         <Dialog.Positioner px="4">
                               <Dialog.Content colorPalette={colorPalette} borderRadius="2xl">
                                     <Dialog.Header>
-                                          <Dialog.Title>Add a note</Dialog.Title>
+                                          <Dialog.Title>{heading}</Dialog.Title>
                                     </Dialog.Header>
-                                    <NoteForm onAdd={handleAdd} categories={categories} defaultCategory={defaultCategory} />
+                                    <NoteForm {...formProps} onSave={handleSave} />
                                     <Dialog.CloseTrigger asChild>
                                           <CloseButton size="sm" colorPalette="gray" />
                                     </Dialog.CloseTrigger>
@@ -126,4 +131,4 @@ const AddNoteDialog = ({ onAdd, colorPalette, categories, defaultCategory }: Add
       );
 };
 
-export default AddNoteDialog;
+export default NoteDialog;
