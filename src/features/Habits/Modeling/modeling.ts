@@ -11,6 +11,5 @@ export const modeling: Habit = {
       colorPalette: "teal",
       activityTypes: ["Posing", "Runway walk", "Photoshoot", "Casting", "Portfolio", "Fitness and self-care"],
       activityField: { label: "What I did", placeholder: "e.g. Practiced 10 poses in the mirror" },
-      activities: [],
       activitiesComponent: ModelingActivities,
 };

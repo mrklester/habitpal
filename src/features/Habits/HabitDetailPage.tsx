@@ -1,11 +1,8 @@
 import { Box, Button, Center, Flex, Heading, Icon, Text } from "@chakra-ui/react";
 import { LuArrowLeft } from "react-icons/lu";
 import { Link, useParams } from "react-router";
-import ActivityLog from "../../components/Activities/ActivityLog";
-import HabitNotes from "../../components/Notes/HabitNotes";
 import NotFoundPage from "../../components/NotFoundPage";
 import { habits } from "./habits";
-import BookList from "./Reading/BookList";
 
 const HabitDetailPage = () => {
       const { slug } = useParams();
@@ -13,8 +10,7 @@ const HabitDetailPage = () => {
 
       if (!habit) return <NotFoundPage />;
 
-      const Activities = habit.activitiesComponent ?? ActivityLog;
-      const Notes = habit.notesComponent ?? HabitNotes;
+      const { booksComponent: Books, activitiesComponent: Activities, notesComponent: Notes } = habit;
 
       return (
             <Box maxW="2xl" mx="auto" colorPalette={habit.colorPalette}>
@@ -35,9 +31,9 @@ const HabitDetailPage = () => {
                   <Text mt="3" color="fg.muted">
                         {habit.introduction}
                   </Text>
-                  {habit.books && <BookList habit={habit} />}
-                  {habit.activities && <Activities key={habit.slug} source={habit} />}
-                  {habit.notes && <Notes key={habit.slug} source={habit} />}
+                  {Books && <Books habit={habit} />}
+                  {Activities && <Activities key={habit.slug} source={habit} />}
+                  {Notes && <Notes key={habit.slug} source={habit} />}
             </Box>
       );
 };

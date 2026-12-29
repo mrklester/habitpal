@@ -1,18 +1,34 @@
 import { Box, Button, Flex, Heading, Text } from "@chakra-ui/react";
 import { LuArrowLeft, LuBookmark } from "react-icons/lu";
 import { Link, useParams } from "react-router";
-import HabitNotes from "../../../components/Notes/HabitNotes";
+import ListSkeleton from "../../../components/ListSkeleton";
 import NotFoundPage from "../../../components/NotFoundPage";
+import { useBooks } from "../../../hooks/ReadingRepository";
 import { habits } from "../habits";
+import BookNotes from "./BookNotes";
 
 const BookPage = () => {
-      const { slug, bookSlug } = useParams();
+      const { slug, bookId } = useParams();
+      const { data: books, isPending, isLoadingError } = useBooks();
       const habit = habits.find((item) => item.slug === slug);
-      const book = habit?.books?.find((item) => item.slug === bookSlug);
+      const book = books?.find((item) => String(item.id) === bookId);
 
-      if (!habit || !book) return <NotFoundPage />;
-
-      const notesSlug = `${habit.slug}:${book.slug}`;
+      if (!habit?.booksComponent) return <NotFoundPage />;
+      if (isPending) {
+            return (
+                  <Box maxW="2xl" mx="auto">
+                        <ListSkeleton label="Loading your book" />
+                  </Box>
+            );
+      }
+      if (isLoadingError) {
+            return (
+                  <Text role="alert" maxW="2xl" mx="auto" color="fg.error">
+                        We couldn't load your book right now. Please try again in a few minutes.
+                  </Text>
+            );
+      }
+      if (!book) return <NotFoundPage />;
 
       return (
             <Box maxW="2xl" mx="auto" colorPalette={habit.colorPalette}>
@@ -31,7 +47,7 @@ const BookPage = () => {
                   <Flex align="center" gap="1.5" mt="3" color="colorPalette.fg" fontWeight="semibold">
                         <LuBookmark aria-hidden /> Last read: page {book.lastPage}
                   </Flex>
-                  <HabitNotes key={notesSlug} source={{ slug: notesSlug, colorPalette: habit.colorPalette, notes: book.notes }} />
+                  <BookNotes key={book.id} bookId={book.id} colorPalette={habit.colorPalette} />
             </Box>
       );
 };

@@ -1,9 +1,8 @@
-import type { HabitNote } from "../../../components/Notes/types";
-
 export interface Book {
-      slug: string;
+      id: number;
       title: string;
       author: string;
       lastPage: number;
-      notes: HabitNote[];
 }
+
+export type NewBook = Omit<Book, "id">;
