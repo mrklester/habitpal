@@ -1,10 +1,8 @@
 import { Badge, Box, Button, Flex, Heading, Stack, Text } from "@chakra-ui/react";
 import { useState } from "react";
-import type { Habit, HabitNote } from "../data/habits";
-import { isRecent, loadSavedNotes, saveNote } from "../data/savedNotes";
+import type { HabitNote, NotesSource } from "./types";
+import { isRecent, loadSavedNotes, saveNote } from "./savedNotes";
 import AddNoteDialog from "./AddNoteDialog";
-
-type NotesSource = Pick<Habit, "slug" | "colorPalette" | "notes" | "noteCategories" | "noteDays">;
 
 const HabitNotes = ({ source }: { source: NotesSource }) => {
       const [savedNotes, setSavedNotes] = useState(() => loadSavedNotes(source.slug));

@@ -1,9 +1,9 @@
 import { Box, Button, Flex, Heading, Text } from "@chakra-ui/react";
 import { LuArrowLeft, LuBookmark } from "react-icons/lu";
 import { Link, useParams } from "react-router";
-import HabitNotes from "../components/HabitNotes";
-import { habits } from "../data/habits";
-import NotFoundPage from "./NotFoundPage";
+import HabitNotes from "../../../components/Notes/HabitNotes";
+import NotFoundPage from "../../../components/NotFoundPage";
+import { habits } from "../habits";
 
 const BookPage = () => {
       const { slug, bookSlug } = useParams();

@@ -1,7 +1,7 @@
 import { Button, CloseButton, Dialog, Field, Input, NativeSelect, Portal, Stack } from "@chakra-ui/react";
 import { useState, type SubmitEvent } from "react";
 import { LuPlus } from "react-icons/lu";
-import type { Activity } from "../data/habits";
+import type { Activity } from "./types";
 
 interface AddActivityProps {
       types: string[];

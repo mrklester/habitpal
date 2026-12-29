@@ -1,7 +1,7 @@
 import { Box, Center, Flex, Heading, Icon, Text } from "@chakra-ui/react";
 import { LuChevronRight } from "react-icons/lu";
 import { Link } from "react-router";
-import type { Habit } from "../data/habits";
+import type { Habit } from "./types";
 
 const HabitCard = ({ habit }: { habit: Habit }) => {
       return (

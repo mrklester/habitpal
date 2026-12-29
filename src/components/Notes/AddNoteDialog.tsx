@@ -1,7 +1,7 @@
 import { Button, CloseButton, Dialog, Field, Input, NativeSelect, Portal, Stack, Textarea } from "@chakra-ui/react";
 import { useState, type SubmitEvent } from "react";
 import { LuPlus } from "react-icons/lu";
-import type { HabitNote } from "../data/habits";
+import type { HabitNote } from "./types";
 
 interface AddNoteProps {
       onAdd: (note: HabitNote) => void;

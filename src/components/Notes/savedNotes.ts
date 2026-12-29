@@ -1,5 +1,5 @@
-import type { HabitNote } from "./habits";
-import { loadList, saveList } from "./storage";
+import type { HabitNote } from "./types";
+import { loadList, saveList } from "../../utils/storage";
 
 const storageKey = (slug: string) => `habitpal:notes:${slug}`;
 
