@@ -18,6 +18,13 @@ export interface Book {
       notes: HabitNote[];
 }
 
+export interface Activity {
+      type: string;
+      drill: string;
+      /** The day it was done, as YYYY-MM-DD. */
+      date: string;
+}
+
 export interface Habit {
       slug: string;
       title: string;
@@ -26,6 +33,8 @@ export interface Habit {
       icon: IconType;
       colorPalette: string;
       books?: Book[];
+      activities?: Activity[];
+      activityTypes?: string[];
       notes?: HabitNote[];
       /** When set, each note needs a category and the notes can be filtered by it. */
       noteCategories?: string[];
@@ -150,5 +159,10 @@ export const habits: Habit[] = [
             introduction: "Get on the court regularly to stay fit, sharpen your skills and have fun.",
             icon: MdSportsBasketball,
             colorPalette: "orange",
+            activityTypes: ["Shooting", "Dribbling", "Passing", "Defense", "Conditioning", "Game"],
+            activities: [
+                  { type: "Shooting", drill: "50 free throws", date: "2026-12-28" },
+                  { type: "Dribbling", drill: "Figure-eight dribble, 3 sets", date: "2026-12-27" },
+            ],
       },
 ];
