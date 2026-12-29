@@ -1,9 +1,9 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
 import Layout from "./components/Layout";
-import BookPage from "./pages/BookPage";
-import HabitDetailPage from "./pages/HabitDetailPage";
-import HabitsPage from "./pages/HabitsPage";
-import NotFoundPage from "./pages/NotFoundPage";
+import NotFoundPage from "./components/NotFoundPage";
+import HabitDetailPage from "./features/Habits/HabitDetailPage";
+import HabitsPage from "./features/Habits/HabitsPage";
+import BookPage from "./features/Habits/Reading/BookPage";
 
 const router = createBrowserRouter([
       {

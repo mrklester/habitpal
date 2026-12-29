@@ -1,11 +1,11 @@
 import { Box, Button, Center, Flex, Heading, Icon, Text } from "@chakra-ui/react";
 import { LuArrowLeft } from "react-icons/lu";
 import { Link, useParams } from "react-router";
-import ActivityLog from "../components/ActivityLog";
-import BookList from "../components/BookList";
-import HabitNotes from "../components/HabitNotes";
-import { habits } from "../data/habits";
-import NotFoundPage from "./NotFoundPage";
+import HabitNotes from "../../components/Notes/HabitNotes";
+import NotFoundPage from "../../components/NotFoundPage";
+import ActivityLog from "./Basketball/ActivityLog";
+import { habits } from "./habits";
+import BookList from "./Reading/BookList";
 
 const HabitDetailPage = () => {
       const { slug } = useParams();

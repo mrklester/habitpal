@@ -1,7 +1,7 @@
 import { Box, Flex, Heading, Icon, Stack, Text } from "@chakra-ui/react";
 import { LuBookmark, LuChevronRight } from "react-icons/lu";
 import { Link } from "react-router";
-import type { Habit } from "../data/habits";
+import type { Habit } from "../types";
 
 const BookList = ({ habit }: { habit: Habit }) => {
       return (

@@ -1,8 +1,9 @@
 import { Badge, Box, Flex, Heading, Stack, Text } from "@chakra-ui/react";
 import { useState } from "react";
-import type { Activity, Habit } from "../data/habits";
-import { loadSavedActivities, saveActivity } from "../data/savedActivities";
+import type { Habit } from "../types";
 import AddActivityDialog from "./AddActivityDialog";
+import { loadSavedActivities, saveActivity } from "./savedActivities";
+import type { Activity } from "./types";
 
 const formatDate = (date: string) => new Date(`${date}T00:00`).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 

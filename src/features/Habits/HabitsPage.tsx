@@ -1,6 +1,6 @@
 import { Heading, SimpleGrid, Text } from "@chakra-ui/react";
-import HabitCard from "../components/HabitCard";
-import { habits } from "../data/habits";
+import HabitCard from "./HabitCard";
+import { habits } from "./habits";
 
 const HabitsPage = () => {
       return (
