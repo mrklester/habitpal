@@ -1,31 +1,53 @@
-import { Button, CloseButton, Dialog, Field, Input, Portal, Stack, Textarea } from "@chakra-ui/react";
+import { Button, CloseButton, Dialog, Field, Input, NativeSelect, Portal, Stack, Textarea } from "@chakra-ui/react";
 import { useState, type SubmitEvent } from "react";
 import { LuPlus } from "react-icons/lu";
 import type { HabitNote } from "../data/habits";
 
 interface AddNoteProps {
       onAdd: (note: HabitNote) => void;
+      categories?: string[];
+      defaultCategory?: string;
 }
 
-const NoteForm = ({ onAdd }: AddNoteProps) => {
+const NoteForm = ({ onAdd, categories, defaultCategory = "" }: AddNoteProps) => {
+      const [category, setCategory] = useState(defaultCategory);
       const [title, setTitle] = useState("");
       const [description, setDescription] = useState("");
       const [submitted, setSubmitted] = useState(false);
 
+      const categoryMissing = submitted && !!categories && !category;
       const titleMissing = submitted && !title.trim();
       const descriptionMissing = submitted && !description.trim();
 
       const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
             event.preventDefault();
             setSubmitted(true);
-            if (!title.trim() || !description.trim()) return;
-            onAdd({ title: title.trim(), description: description.trim() });
+            if ((categories && !category) || !title.trim() || !description.trim()) return;
+            onAdd({ title: title.trim(), description: description.trim(), ...(categories && { category }) });
       };
 
       return (
             <form onSubmit={handleSubmit} noValidate>
                   <Dialog.Body>
                         <Stack gap="4">
+                              {categories && (
+                                    <Field.Root required invalid={categoryMissing}>
+                                          <Field.Label>
+                                                Category <Field.RequiredIndicator />
+                                          </Field.Label>
+                                          <NativeSelect.Root>
+                                                <NativeSelect.Field fontSize="md" placeholder="Choose a category" value={category} onChange={(event) => setCategory(event.target.value)}>
+                                                      {categories.map((name) => (
+                                                            <option key={name} value={name}>
+                                                                  {name}
+                                                            </option>
+                                                      ))}
+                                                </NativeSelect.Field>
+                                                <NativeSelect.Indicator />
+                                          </NativeSelect.Root>
+                                          <Field.ErrorText>Choose a category.</Field.ErrorText>
+                                    </Field.Root>
+                              )}
                               <Field.Root required invalid={titleMissing}>
                                     <Field.Label>
                                           Title <Field.RequiredIndicator />
@@ -54,7 +76,7 @@ const NoteForm = ({ onAdd }: AddNoteProps) => {
       );
 };
 
-const AddNoteDialog = ({ onAdd, colorPalette }: AddNoteProps & { colorPalette: string }) => {
+const AddNoteDialog = ({ onAdd, colorPalette, categories, defaultCategory }: AddNoteProps & { colorPalette: string }) => {
       const [open, setOpen] = useState(false);
 
       const handleAdd = (note: HabitNote) => {
@@ -76,7 +98,7 @@ const AddNoteDialog = ({ onAdd, colorPalette }: AddNoteProps & { colorPalette: s
                                     <Dialog.Header>
                                           <Dialog.Title>Add a note</Dialog.Title>
                                     </Dialog.Header>
-                                    <NoteForm onAdd={handleAdd} />
+                                    <NoteForm onAdd={handleAdd} categories={categories} defaultCategory={defaultCategory} />
                                     <Dialog.CloseTrigger asChild>
                                           <CloseButton size="sm" colorPalette="gray" />
                                     </Dialog.CloseTrigger>
