@@ -11,7 +11,7 @@ const router = createBrowserRouter([
             children: [
                   { index: true, element: <HabitsPage /> },
                   { path: "habits/:slug", element: <HabitDetailPage /> },
-                  { path: "habits/:slug/books/:bookSlug", element: <BookPage /> },
+                  { path: "habits/:slug/books/:bookId", element: <BookPage /> },
                   { path: "*", element: <NotFoundPage /> },
             ],
       },

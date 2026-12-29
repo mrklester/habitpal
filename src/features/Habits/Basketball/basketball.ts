@@ -1,5 +1,6 @@
 import { MdSportsBasketball } from "react-icons/md";
 import type { Habit } from "../types";
+import BasketballActivities from "./BasketballActivities";
 
 export const basketball: Habit = {
       slug: "basketball",
@@ -10,8 +11,5 @@ export const basketball: Habit = {
       colorPalette: "orange",
       activityTypes: ["Shooting", "Dribbling", "Passing", "Defense", "Conditioning", "Game"],
       activityField: { label: "Drill", placeholder: "e.g. 50 free throws" },
-      activities: [
-            { type: "Shooting", drill: "50 free throws", date: "2026-12-28" },
-            { type: "Dribbling", drill: "Figure-eight dribble, 3 sets", date: "2026-12-27" },
-      ],
+      activitiesComponent: BasketballActivities,
 };

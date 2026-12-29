@@ -1,5 +1,5 @@
 import type { Activity } from "./types";
-import { loadList, saveList } from "../../utils/storage";
+import { loadList } from "../../utils/storage";
 
 const storageKey = (slug: string) => `habitpal:activities:${slug}`;
 
@@ -9,10 +9,3 @@ const isActivity = (value: unknown): value is Activity => {
 };
 
 export const loadSavedActivities = (slug: string) => loadList(storageKey(slug), isActivity);
-
-/** Saves the activity in this browser and returns the updated list. */
-export const saveActivity = (slug: string, activity: Activity): Activity[] => {
-      const activities = [activity, ...loadSavedActivities(slug)];
-      saveList(storageKey(slug), activities);
-      return activities;
-};

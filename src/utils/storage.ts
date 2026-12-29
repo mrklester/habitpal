@@ -7,5 +7,3 @@ export const loadList = <T,>(key: string, isItem: (value: unknown) => value is T
             return [];
       }
 };
-
-export const saveList = <T,>(key: string, items: T[]) => localStorage.setItem(key, JSON.stringify(items));

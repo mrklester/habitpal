@@ -9,6 +9,5 @@ export const ai: Habit = {
       introduction: "Stay curious by trying new AI tools and learning how they work.",
       icon: LuBrain,
       colorPalette: "purple",
-      notes: [],
       notesComponent: AiNotes,
 };

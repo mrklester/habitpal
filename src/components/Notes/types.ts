@@ -13,7 +13,6 @@ export interface NotesSource {
       /** Identifies the saved notes in this browser, so changing it hides existing ones. */
       slug: string;
       colorPalette: string;
-      notes?: HabitNote[];
       /** When set, each note needs a category and the notes can be filtered by it. */
       noteCategories?: string[];
       /** When set, only notes created within this many days are shown. */
