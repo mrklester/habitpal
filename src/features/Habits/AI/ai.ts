@@ -1,5 +1,6 @@
 import { LuBrain } from "react-icons/lu";
 import type { Habit } from "../types";
+import AiNotes from "./AiNotes";
 
 export const ai: Habit = {
       slug: "ai",
@@ -8,6 +9,6 @@ export const ai: Habit = {
       introduction: "Stay curious by trying new AI tools and learning how they work.",
       icon: LuBrain,
       colorPalette: "purple",
-      notesApi: "ai-habit-notes",
       notes: [],
+      notesComponent: AiNotes,
 };

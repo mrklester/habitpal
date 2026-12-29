@@ -1,3 +1,4 @@
+import type { ComponentType } from "react";
 import type { IconType } from "react-icons";
 import type { ActivitiesSource } from "../../components/Activities/types";
 import type { NotesSource } from "../../components/Notes/types";
@@ -9,4 +10,6 @@ export interface Habit extends NotesSource, ActivitiesSource {
       introduction: string;
       icon: IconType;
       books?: Book[];
+      /** Replaces the default notes section, for habits that don't save their notes in this browser. */
+      notesComponent?: ComponentType<{ source: NotesSource }>;
 }
