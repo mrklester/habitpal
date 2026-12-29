@@ -4,16 +4,18 @@ import type { Habit, HabitNote } from "../data/habits";
 import { isRecent, loadSavedNotes, saveNote } from "../data/savedNotes";
 import AddNoteDialog from "./AddNoteDialog";
 
-const HabitNotes = ({ habit }: { habit: Habit }) => {
-      const [savedNotes, setSavedNotes] = useState(() => loadSavedNotes(habit.slug));
+type NotesSource = Pick<Habit, "slug" | "colorPalette" | "notes" | "noteCategories" | "noteDays">;
+
+const HabitNotes = ({ source }: { source: NotesSource }) => {
+      const [savedNotes, setSavedNotes] = useState(() => loadSavedNotes(source.slug));
       // undefined means "All"
       const [category, setCategory] = useState<string>();
-      const { noteCategories, noteDays } = habit;
+      const { noteCategories, noteDays } = source;
 
-      const notes = [...savedNotes, ...(habit.notes ?? [])].filter((note) => (!noteDays || isRecent(note, noteDays)) && (!category || note.category === category));
+      const notes = [...savedNotes, ...(source.notes ?? [])].filter((note) => (!noteDays || isRecent(note, noteDays)) && (!category || note.category === category));
 
       const handleAdd = (note: HabitNote) => {
-            setSavedNotes(saveNote(habit.slug, { ...note, createdAt: new Date().toISOString() }));
+            setSavedNotes(saveNote(source.slug, { ...note, createdAt: new Date().toISOString() }));
             // Keep the new note visible when it was saved under a different category.
             if (category) setCategory(note.category);
       };
@@ -24,7 +26,7 @@ const HabitNotes = ({ habit }: { habit: Habit }) => {
                         <Heading as="h2" id="notes-heading" size="xl">
                               What I've learned
                         </Heading>
-                        <AddNoteDialog onAdd={handleAdd} colorPalette={habit.colorPalette} categories={noteCategories} defaultCategory={category} />
+                        <AddNoteDialog onAdd={handleAdd} colorPalette={source.colorPalette} categories={noteCategories} defaultCategory={category} />
                   </Flex>
                   {noteDays && (
                         <Text mt="1" textStyle="sm" color="fg.muted">
