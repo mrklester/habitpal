@@ -1,4 +1,4 @@
-import { Badge, Box, Button, Flex, Heading, Stack, Text } from "@chakra-ui/react";
+import { Badge, Box, Button, Flex, Heading, Skeleton, SkeletonText, Stack, Text, VisuallyHidden } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 import type { HabitNote, NotesSource } from "./types";
 import { isRecent, loadSavedNotes, saveNote } from "./savedNotes";
@@ -8,6 +8,7 @@ import AddNoteDialog from "./AddNoteDialog";
 const HabitNotes = ({ source }: { source: NotesSource }) => {
       const [savedNotes, setSavedNotes] = useState(() => loadSavedNotes(source.slug));
       const [apiNotes, setApiNotes] = useState<HabitNote[]>([]);
+      const [loading, setLoading] = useState(!!source.notesApi);
       const [loadFailed, setLoadFailed] = useState(false);
       // undefined means "All"
       const [category, setCategory] = useState<string>();
@@ -21,9 +22,12 @@ const HabitNotes = ({ source }: { source: NotesSource }) => {
                         // Keep any note added while the list was still loading.
                         setApiNotes((current) => [...current.filter((note) => !loaded.some(({ id }) => id === note.id)), ...loaded]);
                         setLoadFailed(false);
+                        setLoading(false);
                   })
                   .catch(() => {
-                        if (!controller.signal.aborted) setLoadFailed(true);
+                        if (controller.signal.aborted) return;
+                        setLoadFailed(true);
+                        setLoading(false);
                   });
             return () => controller.abort();
       }, [notesApi]);
@@ -63,12 +67,23 @@ const HabitNotes = ({ source }: { source: NotesSource }) => {
                               ))}
                         </Flex>
                   )}
+                  {loading && (
+                        <Stack role="status" mt="4" gap="3">
+                              <VisuallyHidden>Loading your notes</VisuallyHidden>
+                              {[1, 2, 3].map((item) => (
+                                    <Box key={item} aria-hidden p={{ base: "4", md: "5" }} bg="bg.panel" borderWidth="1px" borderRadius="2xl">
+                                          <Skeleton height="5" width="50%" />
+                                          <SkeletonText mt="3" noOfLines={2} />
+                                    </Box>
+                              ))}
+                        </Stack>
+                  )}
                   {loadFailed && (
                         <Text role="alert" mt="4" color="fg.error">
-                              Your saved notes couldn't be loaded. Check that the API is running, then refresh the page.
+                              We couldn't load your notes right now. Please try again in a few minutes.
                         </Text>
                   )}
-                  {notes.length === 0 && (
+                  {notes.length === 0 && !loading && !loadFailed && (
                         <Text mt="6" color="fg.muted">
                               {category ? `No ${category} notes` : "No notes"}
                               {noteDays ? ` in the last ${noteDays} days.` : " yet."}
