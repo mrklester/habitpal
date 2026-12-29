@@ -5,7 +5,7 @@ import type { HabitNote } from "../components/Notes/types";
 
 const aiNotesKey = ["ai-notes"];
 
-/** Loads the AI notes from the database, newest first. */
+/** Loads the AI notes from the database, newest first.reload */
 export const useAiNotes = () =>
       useQuery({
             queryKey: aiNotesKey,
