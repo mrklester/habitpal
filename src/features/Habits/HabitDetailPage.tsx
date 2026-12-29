@@ -13,6 +13,7 @@ const HabitDetailPage = () => {
 
       if (!habit) return <NotFoundPage />;
 
+      const Activities = habit.activitiesComponent ?? ActivityLog;
       const Notes = habit.notesComponent ?? HabitNotes;
 
       return (
@@ -35,7 +36,7 @@ const HabitDetailPage = () => {
                         {habit.introduction}
                   </Text>
                   {habit.books && <BookList habit={habit} />}
-                  {habit.activities && <ActivityLog key={habit.slug} source={habit} />}
+                  {habit.activities && <Activities key={habit.slug} source={habit} />}
                   {habit.notes && <Notes key={habit.slug} source={habit} />}
             </Box>
       );

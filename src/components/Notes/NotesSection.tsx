@@ -1,8 +1,9 @@
-import { Badge, Box, Button, Flex, Heading, Skeleton, SkeletonText, Stack, Text, VisuallyHidden } from "@chakra-ui/react";
+import { Badge, Box, Button, Flex, Heading, Stack, Text } from "@chakra-ui/react";
 import { useState } from "react";
 import type { HabitNote, NotesSource } from "./types";
 import { isRecent } from "./savedNotes";
 import AddNoteDialog from "./AddNoteDialog";
+import ListSkeleton from "../ListSkeleton";
 
 interface NotesSectionProps {
       source: NotesSource;
@@ -48,17 +49,7 @@ const NotesSection = ({ source, notes: allNotes, onAdd, loading = false, loadFai
                               ))}
                         </Flex>
                   )}
-                  {loading && (
-                        <Stack role="status" mt="4" gap="3">
-                              <VisuallyHidden>Loading your notes</VisuallyHidden>
-                              {[1, 2, 3].map((item) => (
-                                    <Box key={item} aria-hidden p={{ base: "4", md: "5" }} bg="bg.panel" borderWidth="1px" borderRadius="2xl">
-                                          <Skeleton height="5" width="50%" />
-                                          <SkeletonText mt="3" noOfLines={2} />
-                                    </Box>
-                              ))}
-                        </Stack>
-                  )}
+                  {loading && <ListSkeleton label="Loading your notes" />}
                   {loadFailed && (
                         <Text role="alert" mt="4" color="fg.error">
                               We couldn't load your notes right now. Please try again in a few minutes.
