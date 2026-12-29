@@ -1,17 +1,18 @@
 import { Button, CloseButton, Dialog, Field, Input, NativeSelect, Portal, Stack } from "@chakra-ui/react";
 import { useState, type SubmitEvent } from "react";
 import { LuPlus } from "react-icons/lu";
-import type { Activity } from "./types";
+import type { ActivitiesSource, Activity } from "./types";
 
 interface AddActivityProps {
       types: string[];
+      field?: ActivitiesSource["activityField"];
       onAdd: (activity: Activity) => void;
 }
 
 /** Today in the user's time zone, as YYYY-MM-DD. */
 const getToday = () => new Date().toLocaleDateString("en-CA");
 
-const ActivityForm = ({ types, onAdd }: AddActivityProps) => {
+const ActivityForm = ({ types, field = { label: "What I did", placeholder: "" }, onAdd }: AddActivityProps) => {
       const [today] = useState(getToday);
       const [type, setType] = useState("");
       const [drill, setDrill] = useState("");
@@ -49,10 +50,10 @@ const ActivityForm = ({ types, onAdd }: AddActivityProps) => {
                               </Field.Root>
                               <Field.Root required invalid={submitted && !drill.trim()}>
                                     <Field.Label>
-                                          Drill <Field.RequiredIndicator />
+                                          {field.label} <Field.RequiredIndicator />
                                     </Field.Label>
-                                    <Input fontSize="md" placeholder="e.g. 50 free throws" value={drill} onChange={(event) => setDrill(event.target.value)} />
-                                    <Field.ErrorText>Enter the drill you did.</Field.ErrorText>
+                                    <Input fontSize="md" placeholder={field.placeholder} value={drill} onChange={(event) => setDrill(event.target.value)} />
+                                    <Field.ErrorText>Enter what you did.</Field.ErrorText>
                               </Field.Root>
                               <Field.Root required invalid={submitted && dateInvalid}>
                                     <Field.Label>
@@ -75,7 +76,7 @@ const ActivityForm = ({ types, onAdd }: AddActivityProps) => {
       );
 };
 
-const AddActivityDialog = ({ types, onAdd, colorPalette }: AddActivityProps & { colorPalette: string }) => {
+const AddActivityDialog = ({ types, field, onAdd, colorPalette }: AddActivityProps & { colorPalette: string }) => {
       const [open, setOpen] = useState(false);
 
       const handleAdd = (activity: Activity) => {
@@ -97,7 +98,7 @@ const AddActivityDialog = ({ types, onAdd, colorPalette }: AddActivityProps & { 
                                     <Dialog.Header>
                                           <Dialog.Title>Add an activity</Dialog.Title>
                                     </Dialog.Header>
-                                    <ActivityForm types={types} onAdd={handleAdd} />
+                                    <ActivityForm types={types} field={field} onAdd={handleAdd} />
                                     <Dialog.CloseTrigger asChild>
                                           <CloseButton size="sm" colorPalette="gray" />
                                     </Dialog.CloseTrigger>

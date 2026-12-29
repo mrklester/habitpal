@@ -9,6 +9,7 @@ export const basketball: Habit = {
       icon: MdSportsBasketball,
       colorPalette: "orange",
       activityTypes: ["Shooting", "Dribbling", "Passing", "Defense", "Conditioning", "Game"],
+      activityField: { label: "Drill", placeholder: "e.g. 50 free throws" },
       activities: [
             { type: "Shooting", drill: "50 free throws", date: "2026-12-28" },
             { type: "Dribbling", drill: "Figure-eight dribble, 3 sets", date: "2026-12-27" },

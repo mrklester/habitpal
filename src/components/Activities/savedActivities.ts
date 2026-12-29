@@ -1,5 +1,5 @@
 import type { Activity } from "./types";
-import { loadList, saveList } from "../../../utils/storage";
+import { loadList, saveList } from "../../utils/storage";
 
 const storageKey = (slug: string) => `habitpal:activities:${slug}`;
 
