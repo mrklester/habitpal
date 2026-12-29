@@ -3,6 +3,7 @@ export const API_BASE_URL = `${import.meta.env.VITE_API_URL || "http://localhost
 
 /** Every API path the app uses, relative to the base address. */
 export const endpoints = {
+      login: "/auth/login",
       aiHabitNotes: "/ai/notes",
       basketballActivities: "/basketball/activities",
       modelingActivities: "/modeling/activities",

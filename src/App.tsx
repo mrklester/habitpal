@@ -1,6 +1,8 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
+import { useIsLoggedIn } from "./api/session";
 import Layout from "./components/Layout";
 import NotFoundPage from "./components/NotFoundPage";
+import LoginPage from "./features/Auth/LoginPage";
 import HabitDetailPage from "./features/Habits/HabitDetailPage";
 import HabitsPage from "./features/Habits/HabitsPage";
 import BookPage from "./features/Habits/Reading/BookPage";
@@ -22,7 +24,9 @@ const router = createBrowserRouter(
 );
 
 const App = () => {
-      return <RouterProvider router={router} />;
+      const isLoggedIn = useIsLoggedIn();
+
+      return isLoggedIn ? <RouterProvider router={router} /> : <LoginPage />;
 };
 
 export default App;
