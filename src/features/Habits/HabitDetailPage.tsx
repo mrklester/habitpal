@@ -1,9 +1,9 @@
 import { Box, Button, Center, Flex, Heading, Icon, Text } from "@chakra-ui/react";
 import { LuArrowLeft } from "react-icons/lu";
 import { Link, useParams } from "react-router";
+import ActivityLog from "../../components/Activities/ActivityLog";
 import HabitNotes from "../../components/Notes/HabitNotes";
 import NotFoundPage from "../../components/NotFoundPage";
-import ActivityLog from "./Basketball/ActivityLog";
 import { habits } from "./habits";
 import BookList from "./Reading/BookList";
 
@@ -33,7 +33,7 @@ const HabitDetailPage = () => {
                         {habit.introduction}
                   </Text>
                   {habit.books && <BookList habit={habit} />}
-                  {habit.activities && <ActivityLog key={habit.slug} habit={habit} />}
+                  {habit.activities && <ActivityLog key={habit.slug} source={habit} />}
                   {habit.notes && <HabitNotes key={habit.slug} source={habit} />}
             </Box>
       );
