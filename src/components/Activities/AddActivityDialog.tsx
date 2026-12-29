@@ -1,4 +1,4 @@
-import { Button, CloseButton, Dialog, Field, Input, NativeSelect, Portal, Stack } from "@chakra-ui/react";
+import { Button, CloseButton, Dialog, Field, Input, NativeSelect, Portal, Stack, Text } from "@chakra-ui/react";
 import { useState, type SubmitEvent } from "react";
 import { LuPlus } from "react-icons/lu";
 import type { ActivitiesSource, Activity } from "./types";
@@ -6,7 +6,8 @@ import type { ActivitiesSource, Activity } from "./types";
 interface AddActivityProps {
       types: string[];
       field?: ActivitiesSource["activityField"];
-      onAdd: (activity: Activity) => void;
+      /** Saves the activity. The form stays open with an error when this fails. */
+      onAdd: (activity: Activity) => Promise<void>;
 }
 
 /** Today in the user's time zone, as YYYY-MM-DD. */
@@ -18,14 +19,25 @@ const ActivityForm = ({ types, field = { label: "What I did", placeholder: "" },
       const [drill, setDrill] = useState("");
       const [date, setDate] = useState(today);
       const [submitted, setSubmitted] = useState(false);
+      const [saving, setSaving] = useState(false);
+      const [saveFailed, setSaveFailed] = useState(false);
 
       const dateInvalid = !date || date > today;
 
-      const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+      const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
             event.preventDefault();
+            if (saving) return;
             setSubmitted(true);
             if (!type || !drill.trim() || dateInvalid) return;
-            onAdd({ type, drill: drill.trim(), date });
+            setSaving(true);
+            setSaveFailed(false);
+            try {
+                  await onAdd({ type, drill: drill.trim(), date });
+            } catch {
+                  setSaveFailed(true);
+            } finally {
+                  setSaving(false);
+            }
       };
 
       return (
@@ -52,7 +64,7 @@ const ActivityForm = ({ types, field = { label: "What I did", placeholder: "" },
                                     <Field.Label>
                                           {field.label} <Field.RequiredIndicator />
                                     </Field.Label>
-                                    <Input fontSize="md" placeholder={field.placeholder} value={drill} onChange={(event) => setDrill(event.target.value)} />
+                                    <Input fontSize="md" maxLength={200} placeholder={field.placeholder} value={drill} onChange={(event) => setDrill(event.target.value)} />
                                     <Field.ErrorText>Enter what you did.</Field.ErrorText>
                               </Field.Root>
                               <Field.Root required invalid={submitted && dateInvalid}>
@@ -62,6 +74,11 @@ const ActivityForm = ({ types, field = { label: "What I did", placeholder: "" },
                                     <Input type="date" fontSize="md" max={today} value={date} onChange={(event) => setDate(event.target.value)} />
                                     <Field.ErrorText>Choose today or an earlier date.</Field.ErrorText>
                               </Field.Root>
+                              {saveFailed && (
+                                    <Text role="alert" textStyle="sm" color="fg.error">
+                                          We couldn't save your activity. Please try again.
+                                    </Text>
+                              )}
                         </Stack>
                   </Dialog.Body>
                   <Dialog.Footer>
@@ -70,7 +87,7 @@ const ActivityForm = ({ types, field = { label: "What I did", placeholder: "" },
                                     Cancel
                               </Button>
                         </Dialog.ActionTrigger>
-                        <Button type="submit">Save activity</Button>
+                        <Button type="submit" loading={saving}>Save activity</Button>
                   </Dialog.Footer>
             </form>
       );
@@ -79,8 +96,8 @@ const ActivityForm = ({ types, field = { label: "What I did", placeholder: "" },
 const AddActivityDialog = ({ types, field, onAdd, colorPalette }: AddActivityProps & { colorPalette: string }) => {
       const [open, setOpen] = useState(false);
 
-      const handleAdd = (activity: Activity) => {
-            onAdd(activity);
+      const handleAdd = async (activity: Activity) => {
+            await onAdd(activity);
             setOpen(false);
       };
 

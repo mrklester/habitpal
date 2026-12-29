@@ -10,6 +10,8 @@ export interface Habit extends NotesSource, ActivitiesSource {
       introduction: string;
       icon: IconType;
       books?: Book[];
+      /** Replaces the default activities section, for habits that don't save their activities in this browser. */
+      activitiesComponent?: ComponentType<{ source: ActivitiesSource }>;
       /** Replaces the default notes section, for habits that don't save their notes in this browser. */
       notesComponent?: ComponentType<{ source: NotesSource }>;
 }
