@@ -4,6 +4,8 @@ export interface HabitNote {
       title: string;
       description: string;
       category?: string;
+      /** How much it helped, from 1 to 5. 0 means not rated yet. */
+      impact?: number;
       /** ISO date, set when the note is saved in the app. */
       createdAt?: string;
 }

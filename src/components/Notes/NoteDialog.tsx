@@ -1,5 +1,6 @@
 import { Button, CloseButton, Dialog, Field, Input, NativeSelect, Portal, Stack, Text, Textarea } from "@chakra-ui/react";
 import { useState, type ReactElement, type SubmitEvent } from "react";
+import ImpactField from "../Impact/ImpactField";
 import type { HabitNote } from "./types";
 
 interface NoteFormProps {
@@ -15,6 +16,7 @@ const NoteForm = ({ note, onSave, categories, defaultCategory = "" }: NoteFormPr
       const [category, setCategory] = useState(note?.category ?? defaultCategory);
       const [title, setTitle] = useState(note?.title ?? "");
       const [description, setDescription] = useState(note?.description ?? "");
+      const [impact, setImpact] = useState(note?.impact ?? 0);
       const [submitted, setSubmitted] = useState(false);
       const [saving, setSaving] = useState(false);
       const [saveFailed, setSaveFailed] = useState(false);
@@ -31,7 +33,7 @@ const NoteForm = ({ note, onSave, categories, defaultCategory = "" }: NoteFormPr
             setSaving(true);
             setSaveFailed(false);
             try {
-                  await onSave({ title: title.trim(), description: description.trim(), ...(categories && { category }) });
+                  await onSave({ title: title.trim(), description: description.trim(), impact, ...(categories && { category }) });
             } catch {
                   setSaveFailed(true);
             } finally {
@@ -75,6 +77,7 @@ const NoteForm = ({ note, onSave, categories, defaultCategory = "" }: NoteFormPr
                                     <Textarea fontSize="md" rows={4} placeholder="Explain it in a sentence or two" value={description} onChange={(event) => setDescription(event.target.value)} />
                                     <Field.ErrorText>Enter a short description.</Field.ErrorText>
                               </Field.Root>
+                              <ImpactField value={impact} onChange={setImpact} />
                               {saveFailed && (
                                     <Text role="alert" textStyle="sm" color="fg.error">
                                           We couldn't save your note. Please try again.

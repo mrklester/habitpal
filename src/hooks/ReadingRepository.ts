@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { endpoints } from "../api/endpoints";
-import { post, request } from "../api/request";
-import type { HabitNote } from "../components/Notes/types";
+import { post, put, request } from "../api/request";
+import type { HabitNote, SavedNote } from "../components/Notes/types";
 import type { Book, NewBook } from "../features/Habits/Reading/types";
 
 const booksKey = ["books"];
@@ -36,7 +36,17 @@ export const useAddBookNote = (bookId: number) => {
       const queryClient = useQueryClient();
 
       return useMutation({
-            mutationFn: ({ title, description }: HabitNote) => post<HabitNote>(endpoints.bookNotes(bookId), { title, description }),
+            mutationFn: ({ title, description, impact }: HabitNote) => post<HabitNote>(endpoints.bookNotes(bookId), { title, description, impact }),
+            onSuccess: () => queryClient.invalidateQueries({ queryKey: bookNotesKey(bookId) }),
+      });
+};
+
+/** Updates one of the book's notes in the database, then reloads the list. */
+export const useUpdateBookNote = (bookId: number) => {
+      const queryClient = useQueryClient();
+
+      return useMutation({
+            mutationFn: ({ id, title, description, impact }: SavedNote) => put<HabitNote>(endpoints.bookNote(bookId, id), { title, description, impact }),
             onSuccess: () => queryClient.invalidateQueries({ queryKey: bookNotesKey(bookId) }),
       });
 };

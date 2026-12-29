@@ -4,14 +4,15 @@ import { LuPencil, LuPlus } from "react-icons/lu";
 import type { HabitNote, NotesSource, SavedNote } from "./types";
 import { isRecent } from "./savedNotes";
 import NoteDialog from "./NoteDialog";
+import ImpactBadge from "../Impact/ImpactBadge";
 import ListSkeleton from "../ListSkeleton";
 
 interface NotesSectionProps {
       source: NotesSource;
       notes: HabitNote[];
       onAdd: (note: HabitNote) => Promise<void>;
-      /** When set, notes saved in the database get an edit button. */
-      onEdit?: (note: SavedNote) => Promise<void>;
+      /** Notes saved in the database get an edit button. */
+      onEdit: (note: SavedNote) => Promise<void>;
       loading?: boolean;
       loadFailed?: boolean;
 }
@@ -80,7 +81,7 @@ const NotesSection = ({ source, notes: allNotes, onAdd, onEdit, loading = false,
                               const { id } = note;
 
                               return (
-                                    <Box as="li" key={id ?? `browser-${notes.length - index}`} p={{ base: "4", md: "5" }} bg="bg.panel" borderWidth="1px" borderRadius="2xl" overflowWrap="anywhere">
+                                    <Box as="li" key={id ?? `browser-${notes.length - index}`} colorPalette={source.colorPalette} p={{ base: "4", md: "5" }} bg="bg.panel" borderWidth="1px" borderRadius="2xl" overflowWrap="anywhere">
                                           {note.category && (
                                                 <Badge mb="2" borderRadius="full" px="2.5">
                                                       {note.category}
@@ -90,7 +91,7 @@ const NotesSection = ({ source, notes: allNotes, onAdd, onEdit, loading = false,
                                                 <Heading as="h3" size="md" minW="0">
                                                       {note.title}
                                                 </Heading>
-                                                {onEdit && id !== undefined && (
+                                                {id !== undefined && (
                                                       <NoteDialog
                                                             heading="Edit note"
                                                             trigger={
@@ -108,6 +109,7 @@ const NotesSection = ({ source, notes: allNotes, onAdd, onEdit, loading = false,
                                           <Text mt="1" color="fg.muted" whiteSpace="pre-line">
                                                 {note.description}
                                           </Text>
+                                          <ImpactBadge impact={note.impact} />
                                     </Box>
                               );
                         })}
