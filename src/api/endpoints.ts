@@ -19,4 +19,5 @@ export const endpoints = {
       habitActivity: (slug: string, id: number) => `/habits/${slug}/activities/${id}`,
       spiritualNotes: "/spiritual/notes",
       spiritualNote: (id: number) => `/spiritual/notes/${id}`,
+      today: (date: string, from: string, to: string) => `/today?${new URLSearchParams({ date, from, to })}`,
 };

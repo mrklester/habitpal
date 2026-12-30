@@ -6,6 +6,7 @@ import LoginPage from "./features/Auth/LoginPage";
 import HabitDetailPage from "./features/Habits/HabitDetailPage";
 import HabitsPage from "./features/Habits/HabitsPage";
 import BookPage from "./features/Habits/Reading/BookPage";
+import TodayPage from "./features/Today/TodayPage";
 
 const router = createBrowserRouter(
       [
@@ -13,6 +14,7 @@ const router = createBrowserRouter(
                   element: <Layout />,
                   children: [
                         { index: true, element: <HabitsPage /> },
+                        { path: "today", element: <TodayPage /> },
                         { path: "habits/:slug", element: <HabitDetailPage /> },
                         { path: "habits/:slug/books/:bookId", element: <BookPage /> },
                         { path: "*", element: <NotFoundPage /> },
