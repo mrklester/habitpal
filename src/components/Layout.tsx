@@ -1,5 +1,5 @@
-import { Box, Container, Flex, HStack, IconButton, Link as ChakraLink } from "@chakra-ui/react";
-import { LuLogOut } from "react-icons/lu";
+import { Box, Button, Container, Flex, HStack, Icon, IconButton, Link as ChakraLink } from "@chakra-ui/react";
+import { LuCalendarCheck, LuLogOut } from "react-icons/lu";
 import { Link, Outlet, ScrollRestoration } from "react-router";
 import { logOut } from "../api/session";
 import Logo from "./Logo";
@@ -16,6 +16,12 @@ const Layout = () => {
                                     </Link>
                               </ChakraLink>
                               <HStack gap="1">
+                                    <Button asChild variant="ghost" size="md" px={{ base: "2", sm: "4" }}>
+                                          <Link to="/today">
+                                                {/* The icon is hidden on very narrow phones, where it doesn't fit. */}
+                                                <Icon as={LuCalendarCheck} aria-hidden css={{ "@media (max-width: 359px)": { display: "none" } }} /> Today
+                                          </Link>
+                                    </Button>
                                     <ColorModeButton size="md" />
                                     <IconButton variant="ghost" size="md" aria-label="Log out" title="Log out" onClick={logOut}>
                                           <LuLogOut aria-hidden />
