@@ -1,4 +1,5 @@
 import { LuHandHeart } from "react-icons/lu";
+import HabitNotes from "../HabitNotes";
 import type { Habit } from "../types";
 
 export const elder: Habit = {
@@ -8,4 +9,5 @@ export const elder: Habit = {
       introduction: "Treasure the privilege of serving as an elder, and keep growing in how you care for others.",
       icon: LuHandHeart,
       colorPalette: "cyan",
+      notesComponent: HabitNotes,
 };
