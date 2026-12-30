@@ -13,6 +13,10 @@ export const endpoints = {
       books: "/reading/books",
       bookNotes: (bookId: number) => `/reading/books/${bookId}/notes`,
       bookNote: (bookId: number, id: number) => `/reading/books/${bookId}/notes/${id}`,
+      habitNotes: (slug: string) => `/habits/${slug}/notes`,
+      habitNote: (slug: string, id: number) => `/habits/${slug}/notes/${id}`,
+      habitActivities: (slug: string) => `/habits/${slug}/activities`,
+      habitActivity: (slug: string, id: number) => `/habits/${slug}/activities/${id}`,
       spiritualNotes: "/spiritual/notes",
       spiritualNote: (id: number) => `/spiritual/notes/${id}`,
 };
