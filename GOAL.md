@@ -23,16 +23,11 @@ Elder, Spiritual, AI, Programming, Egg Poultry, Modeling, Motor, Basketball, Gam
 | Feature | How it helps |
 | --- | --- |
 | Notes, activities and books | Record what I learn and do in each habit |
+| Goal for each habit | Shows what I'm rating Impact against |
 | Impact rating | Makes me think about what really helps |
 | Grouping by day | Shows what I did today, yesterday and before |
 | Today page | Shows what I did today across all habits |
 | Phone and PC access | Lets me record things when they happen |
-
-## What's still missing
-
-- **A written goal for each habit.** Impact is about reaching a goal, but the goal itself isn't in the app yet.
-
-This is a gap, not a decided plan.
 
 ## Choosing what to build
 

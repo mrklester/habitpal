@@ -2,6 +2,7 @@ import { Box, Button, Center, Flex, Heading, Icon, Text } from "@chakra-ui/react
 import { LuArrowLeft } from "react-icons/lu";
 import { Link, useParams } from "react-router";
 import NotFoundPage from "../../components/NotFoundPage";
+import HabitGoal from "./HabitGoal";
 import { habits } from "./habits";
 
 const HabitDetailPage = () => {
@@ -31,6 +32,7 @@ const HabitDetailPage = () => {
                   <Text mt="3" color="fg.muted">
                         {habit.introduction}
                   </Text>
+                  <HabitGoal key={`goal-${habit.slug}`} habit={habit} />
                   {Books && <Books habit={habit} />}
                   {Activities && <Activities key={habit.slug} source={habit} />}
                   {Notes && <Notes key={habit.slug} source={habit} />}

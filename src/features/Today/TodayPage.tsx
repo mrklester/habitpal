@@ -4,6 +4,7 @@ import { LuArrowLeft, LuChevronRight } from "react-icons/lu";
 import { Link } from "react-router";
 import ImpactBadge from "../../components/Impact/ImpactBadge";
 import ListSkeleton from "../../components/ListSkeleton";
+import { useHabitGoals } from "../../hooks/GoalRepository";
 import { useTodayItems } from "../../hooks/TodayRepository";
 import { formatDate, getToday } from "../../utils/days";
 import { habits } from "../Habits/habits";
@@ -77,10 +78,13 @@ const TodayCard = ({ to, label, title, impact, children }: TodayCardProps) => (
 const TodayPage = () => {
       const today = useToday();
       const { data, isPending, isLoadingError } = useTodayItems(today);
+      // The page still works without the goals, so a failure to load them isn't shown.
+      const { data: goals } = useHabitGoals();
 
       const groups = habits
             .map((habit) => ({
                   habit,
+                  goal: goals?.find((item) => item.habitSlug === habit.slug)?.goal,
                   activities: data?.activities.filter((activity) => activity.habitSlug === habit.slug) ?? [],
                   notes: data?.notes.filter((note) => note.habitSlug === habit.slug) ?? [],
             }))
@@ -123,7 +127,7 @@ const TodayPage = () => {
                               {count(total, "item")} in {count(groups.length, "habit")}
                         </Text>
                   )}
-                  {groups.map(({ habit, activities, notes }) => (
+                  {groups.map(({ habit, goal, activities, notes }) => (
                         <Box as="section" key={habit.slug} aria-labelledby={`today-${habit.slug}`} mt="8" colorPalette={habit.colorPalette}>
                               <Flex align="center" gap="3">
                                     <Center flexShrink="0" boxSize="10" borderRadius="lg" bg="colorPalette.subtle" color="colorPalette.fg">
@@ -133,6 +137,11 @@ const TodayPage = () => {
                                           {habit.title}
                                     </Heading>
                               </Flex>
+                              {goal && (
+                                    <Text mt="2" color="fg.muted" whiteSpace="pre-line" overflowWrap="anywhere">
+                                          Goal: {goal}
+                                    </Text>
+                              )}
                               <Stack as="ul" listStyleType="none" mt="3" gap="3">
                                     {activities.map((activity) => (
                                           <TodayCard key={`activity-${activity.id}`} to={`/habits/${habit.slug}`} label={activity.type} title={activity.drill} impact={activity.impact} />
