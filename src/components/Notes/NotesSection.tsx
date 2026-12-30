@@ -1,11 +1,13 @@
-import { Badge, Box, Button, Flex, Heading, IconButton, Stack, Text } from "@chakra-ui/react";
+import { Badge, Box, Button, Flex, Heading, IconButton, Text } from "@chakra-ui/react";
 import { useState } from "react";
 import { LuPencil, LuPlus } from "react-icons/lu";
 import type { HabitNote, NotesSource, SavedNote } from "./types";
 import { isRecent } from "./savedNotes";
 import NoteDialog from "./NoteDialog";
 import ImpactBadge from "../Impact/ImpactBadge";
+import DayGroups from "../DayGroups";
 import ListSkeleton from "../ListSkeleton";
+import { getDay } from "../../utils/days";
 
 interface NotesSectionProps {
       source: NotesSource;
@@ -17,13 +19,16 @@ interface NotesSectionProps {
       loadFailed?: boolean;
 }
 
-/** Shows a list of notes with a form to add one. Where the notes are saved is up to the parent. */
+/** When the note was added, for sorting. Notes without a date come last. */
+const getTime = (note: HabitNote) => Date.parse(note.createdAt ?? "") || 0;
+
+/** Shows notes grouped by day, with a form to add one. Where the notes are saved is up to the parent. */
 const NotesSection = ({ source, notes: allNotes, onAdd, onEdit, loading = false, loadFailed = false }: NotesSectionProps) => {
       // undefined means "All"
       const [category, setCategory] = useState<string>();
       const { noteCategories, noteDays } = source;
 
-      const notes = allNotes.filter((note) => (!noteDays || isRecent(note, noteDays)) && (!category || note.category === category));
+      const notes = allNotes.filter((note) => (!noteDays || isRecent(note, noteDays)) && (!category || note.category === category)).sort((a, b) => getTime(b) - getTime(a));
 
       const handleAdd = async (note: HabitNote) => {
             await onAdd(note);
@@ -76,19 +81,19 @@ const NotesSection = ({ source, notes: allNotes, onAdd, onEdit, loading = false,
                               {noteDays ? ` in the last ${noteDays} days.` : " yet."}
                         </Text>
                   )}
-                  <Stack as="ul" listStyleType="none" mt="4" gap="3">
-                        {notes.map((note, index) => {
+                  <DayGroups items={notes} getItemDay={(note) => getDay(note.createdAt)} colorPalette={source.colorPalette}>
+                        {(note) => {
                               const { id } = note;
 
                               return (
-                                    <Box as="li" key={id ?? `browser-${notes.length - index}`} colorPalette={source.colorPalette} p={{ base: "4", md: "5" }} bg="bg.panel" borderWidth="1px" borderRadius="2xl" overflowWrap="anywhere">
+                                    <>
                                           {note.category && (
                                                 <Badge mb="2" borderRadius="full" px="2.5">
                                                       {note.category}
                                                 </Badge>
                                           )}
                                           <Flex align="flex-start" justify="space-between" gap="3">
-                                                <Heading as="h3" size="md" minW="0">
+                                                <Heading as="h4" size="md" minW="0">
                                                       {note.title}
                                                 </Heading>
                                                 {id !== undefined && (
@@ -110,10 +115,10 @@ const NotesSection = ({ source, notes: allNotes, onAdd, onEdit, loading = false,
                                                 {note.description}
                                           </Text>
                                           <ImpactBadge impact={note.impact} />
-                                    </Box>
+                                    </>
                               );
-                        })}
-                  </Stack>
+                        }}
+                  </DayGroups>
             </Box>
       );
 };
