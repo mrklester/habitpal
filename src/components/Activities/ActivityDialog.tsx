@@ -2,6 +2,7 @@ import { Button, CloseButton, Dialog, Field, Input, NativeSelect, Portal, Stack,
 import { useState, type ReactElement, type SubmitEvent } from "react";
 import ImpactField from "../Impact/ImpactField";
 import type { ActivitiesSource, Activity } from "./types";
+import { getToday } from "../../utils/days";
 
 interface ActivityFormProps {
       /** The activity to edit. Leave out to add a new one. */
@@ -11,9 +12,6 @@ interface ActivityFormProps {
       /** Saves the activity. The form stays open with an error when this fails. */
       onSave: (activity: Activity) => Promise<void>;
 }
-
-/** Today in the user's time zone, as YYYY-MM-DD. */
-const getToday = () => new Date().toLocaleDateString("en-CA");
 
 const ActivityForm = ({ activity, types, field = { label: "What I did", placeholder: "" }, onSave }: ActivityFormProps) => {
       const [today] = useState(getToday);

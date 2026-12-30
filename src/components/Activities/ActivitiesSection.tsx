@@ -1,11 +1,10 @@
-import { Badge, Box, Button, Flex, Heading, IconButton, Stack, Text } from "@chakra-ui/react";
+import { Badge, Box, Button, Flex, Heading, IconButton, Text } from "@chakra-ui/react";
 import { LuPencil, LuPlus } from "react-icons/lu";
 import ActivityDialog from "./ActivityDialog";
 import ImpactBadge from "../Impact/ImpactBadge";
+import DayGroups from "../DayGroups";
 import ListSkeleton from "../ListSkeleton";
 import type { ActivitiesSource, Activity, SavedActivity } from "./types";
-
-const formatDate = (date: string) => new Date(`${date}T00:00`).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 
 interface ActivitiesSectionProps {
       source: ActivitiesSource;
@@ -17,7 +16,7 @@ interface ActivitiesSectionProps {
       loadFailed?: boolean;
 }
 
-/** Shows a list of activities with a form to add one. Where the activities are saved is up to the parent. */
+/** Shows activities grouped by day, with a form to add one. Where the activities are saved is up to the parent. */
 const ActivitiesSection = ({ source, activities: allActivities, onAdd, onEdit, loading = false, loadFailed = false }: ActivitiesSectionProps) => {
       const activities = [...allActivities].sort((a, b) => b.date.localeCompare(a.date));
 
@@ -51,22 +50,17 @@ const ActivitiesSection = ({ source, activities: allActivities, onAdd, onEdit, l
                               No activities yet.
                         </Text>
                   )}
-                  <Stack as="ul" listStyleType="none" mt="4" gap="3">
-                        {activities.map((activity, index) => {
+                  <DayGroups items={activities} getItemDay={(activity) => activity.date} colorPalette={source.colorPalette}>
+                        {(activity) => {
                               const { id } = activity;
 
                               return (
-                                    <Box as="li" key={id ?? `browser-${activities.length - index}`} colorPalette={source.colorPalette} p={{ base: "4", md: "5" }} bg="bg.panel" borderWidth="1px" borderRadius="2xl" overflowWrap="anywhere">
-                                          <Flex align="center" justify="space-between" gap="3">
-                                                <Badge borderRadius="full" px="2.5">
-                                                      {activity.type}
-                                                </Badge>
-                                                <Text textStyle="sm" color="fg.muted">
-                                                      {formatDate(activity.date)}
-                                                </Text>
-                                          </Flex>
+                                    <>
+                                          <Badge borderRadius="full" px="2.5">
+                                                {activity.type}
+                                          </Badge>
                                           <Flex align="flex-start" justify="space-between" gap="3" mt="2">
-                                                <Heading as="h3" size="md" minW="0">
+                                                <Heading as="h4" size="md" minW="0">
                                                       {activity.drill}
                                                 </Heading>
                                                 {id !== undefined && (
@@ -84,10 +78,10 @@ const ActivitiesSection = ({ source, activities: allActivities, onAdd, onEdit, l
                                                 )}
                                           </Flex>
                                           <ImpactBadge impact={activity.impact} />
-                                    </Box>
+                                    </>
                               );
-                        })}
-                  </Stack>
+                        }}
+                  </DayGroups>
             </Box>
       );
 };
