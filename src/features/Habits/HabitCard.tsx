@@ -1,9 +1,15 @@
-import { Box, Center, Flex, Heading, Icon, Text } from "@chakra-ui/react";
-import { LuChevronRight } from "react-icons/lu";
+import { Badge, Box, Center, Flex, Heading, Icon, Text } from "@chakra-ui/react";
+import { LuCheck, LuChevronRight } from "react-icons/lu";
 import { Link } from "react-router";
 import type { Habit } from "./types";
 
-const HabitCard = ({ habit }: { habit: Habit }) => {
+interface HabitCardProps {
+      habit: Habit;
+      /** Whether something was recorded in the habit today. */
+      done?: boolean;
+}
+
+const HabitCard = ({ habit, done }: HabitCardProps) => {
       return (
             <Flex
                   asChild
@@ -31,6 +37,11 @@ const HabitCard = ({ habit }: { habit: Habit }) => {
                               <Text color="fg.muted" textStyle="sm">
                                     {habit.description}
                               </Text>
+                              {done && (
+                                    <Badge mt="2" borderRadius="full" px="2.5" colorPalette="green">
+                                          <LuCheck aria-hidden /> Done today
+                                    </Badge>
+                              )}
                         </Box>
                         <Icon as={LuChevronRight} boxSize="5" color="fg.subtle" aria-hidden />
                   </Link>

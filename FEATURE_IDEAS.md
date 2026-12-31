@@ -11,6 +11,7 @@ Ideas that support the goal in [GOAL.md](GOAL.md), most useful first. Built ones
 | [ ] | 5 | **What helps most** | Shows the average Impact for each activity type, such as "Shooting 4.5, Dribbling 2.8" | Medium |
 | [ ] | 6 | **"Why did it help?"** | Adds a short, optional line next to the Impact rating, to make me think a little deeper | Small |
 | [ ] | 7 | **Quick add** | Adds a note or activity to any habit from the home page, so I record more often | Medium |
+| [x] | 8 | **Remaining habits reminder** | Asks about the habits with nothing recorded today, so I don't overlook them while focusing on one | Small |
 
 ## Suggested order
 
