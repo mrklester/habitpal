@@ -1,26 +1,15 @@
 import { Badge, Box, Button, Center, Flex, Heading, Icon, Stack, Text } from "@chakra-ui/react";
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { LuArrowLeft, LuChevronRight } from "react-icons/lu";
 import { Link } from "react-router";
 import ImpactBadge from "../../components/Impact/ImpactBadge";
 import ListSkeleton from "../../components/ListSkeleton";
 import { useHabitGoals } from "../../hooks/GoalRepository";
 import { useTodayItems } from "../../hooks/TodayRepository";
-import { formatDate, getToday } from "../../utils/days";
+import { useToday } from "../../hooks/useToday";
+import { formatDate } from "../../utils/days";
 import { habits } from "../Habits/habits";
-
-/** Today as YYYY-MM-DD. Checked again when the user returns, in case the page was left open overnight. */
-const useToday = () => {
-      const [today, setToday] = useState(getToday);
-
-      useEffect(() => {
-            const checkDay = () => setToday(getToday());
-            document.addEventListener("visibilitychange", checkDay);
-            return () => document.removeEventListener("visibilitychange", checkDay);
-      }, []);
-
-      return today;
-};
+import RemainingHabits from "./RemainingHabits";
 
 const count = (amount: number, word: string) => `${amount} ${word}${amount === 1 ? "" : "s"}`;
 
@@ -127,6 +116,7 @@ const TodayPage = () => {
                               {count(total, "item")} in {count(groups.length, "habit")}
                         </Text>
                   )}
+                  {total > 0 && <RemainingHabits />}
                   {groups.map(({ habit, goal, activities, notes }) => (
                         <Box as="section" key={habit.slug} aria-labelledby={`today-${habit.slug}`} mt="8" colorPalette={habit.colorPalette}>
                               <Flex align="center" gap="3">
