@@ -9,7 +9,8 @@ import { music } from "./Music/music";
 import { programming } from "./Programming/programming";
 import { reading } from "./Reading/reading";
 import { spiritual } from "./Spiritual/spiritual";
+import { wtw } from "./Wtw/wtw";
 import type { Habit } from "./types";
 
 /** All habits, in the order they appear in the menu. */
-export const habits: Habit[] = [elder, spiritual, ai, programming, eggPoultry, modeling, motor, basketball, games, reading, music];
+export const habits: Habit[] = [wtw, elder, spiritual, ai, programming, eggPoultry, modeling, motor, basketball, games, reading, music];

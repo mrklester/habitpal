@@ -16,7 +16,7 @@ The Impact rating matters most. It isn't a score to collect. It makes me stop an
 
 ## Habits
 
-Elder, Spiritual, AI, Programming, Egg Poultry, Modeling, Motor, Basketball, Games, Reading and Music.
+WTW, Elder, Spiritual, AI, Programming, Egg Poultry, Modeling, Motor, Basketball, Games, Reading and Music.
 
 ## How the features support the goal
 
